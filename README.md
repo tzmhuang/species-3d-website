@@ -15,6 +15,23 @@ python3 scripts/build.py
 
 Open [index.html](index.html) directly after building. For the same HTTP layout as the hosted site, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist` and visit [localhost](http://127.0.0.1:8000/).
 
+## Discover papers
+
+Open this repository in Codex and use [`$discover-papers`](.agents/skills/discover-papers/SKILL.md). For example, ask it to find recent work on general 3D asset creation and animal motion. It generates queries from [keywords.json](keywords.json) and existing papers, searches arXiv and Semantic Scholar, requests related papers, and screens new titles and abstracts.
+
+The [review inbox](candidates/README.md) contains one Markdown report per day with shortlisted papers. Commit the daily reports to share decisions. The search is manual and runs locally. An optional local `S2_API_KEY` environment variable can be used for Semantic Scholar. No GitHub secrets or scheduled jobs are needed.
+
+For retrieval alone, run the following in the build environment. Output goes to the terminal. The script sends search phrases and selected seed identifiers to the services.
+
+```sh
+python3 scripts/discover.py search "3D asset generation" "animal pose estimation" --seed kirin --limit 10
+python3 scripts/discover.py check
+```
+
+`search` emits one JSON line per unseen result. Progress and errors go to stderr. A nonzero exit can indicate a partial scan with usable results. Use `--source arxiv` or `--source s2` to limit keyword searches. `--seed` separately requests Semantic Scholar recommendations. `--since YYYY-MM-DD` applies only to keyword searches. See the skill for screening and appending decisions.
+
+Run `python3 -m unittest discover -s tests` for offline discovery checks.
+
 ## Add a paper
 
 Use [the add-paper skill](.agents/skills/add-paper/SKILL.md) in a Codex session opened at this repository. For example, supply `$add-paper` followed by a paper URL, title, or PDF path. Batches work too.
