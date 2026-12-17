@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Species 3D survey paper",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title", "authors", "year", "venue", "arxiv_id", "doi",
+    "links", "keywords", "summary", "references"
+  ],
+  "properties": {
+    "title": { "$ref": "#/$defs/text" },
+    "authors": {
+      "type": "array", "minItems": 1,
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "year": { "type": "integer", "minimum": 1000, "maximum": 9999 },
+    "venue": { "$ref": "#/$defs/text" },
+    "arxiv_id": {
+      "type": "string",
+      "pattern": "^$|^(?:[0-9]{4}\\.[0-9]{4,5}|[a-zA-Z.-]+/[0-9]{7})(?:v[1-9][0-9]*)?$"
+    },
+    "doi": { "type": "string", "pattern": "^$|^10\\.[0-9]{4,9}/\\S+$" },
+    "links": {
+      "type": "object",
+      "required": ["paper", "pdf", "project", "code", "dataset"],
+      "propertyNames": { "enum": ["paper", "pdf", "project", "code", "dataset"] },
+      "additionalProperties": { "anyOf": [{ "const": "" }, { "$ref": "#/$defs/url" }] },
+      "anyOf": [
+        { "properties": { "paper": { "minLength": 1 } } },
+        { "properties": { "pdf": { "minLength": 1 } } }
+      ]
+    },
+    "keywords": {
+      "type": "array", "uniqueItems": true,
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["problem_setting", "motivation", "key_insight", "method", "results"],
+      "propertyNames": { "enum": ["problem_setting", "motivation", "key_insight", "method", "results"] },
+      "additionalProperties": { "$ref": "#/$defs/text" }
+    },
+    "references": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-zA-Z0-9_.:-]+$" },
+      "additionalProperties": { "$ref": "#/$defs/url" }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "url": { "type": "string", "pattern": "^https?://[^\\s/?#]+\\S*$" }
+  }
+}

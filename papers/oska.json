@@ -1,0 +1,34 @@
+{
+  "title": "OSKA: Open-Schema Skeleton Construction for Diverse Animal Anatomy",
+  "authors": [
+    "Tianye Ding",
+    "Qixing Huang",
+    "Georgios Pavlakos"
+  ],
+  "year": 2026,
+  "venue": "arXiv",
+  "arxiv_id": "2612.25136",
+  "doi": "10.48550/arXiv.2612.25136",
+  "links": {
+    "paper": "https://arxiv.org/abs/2612.25136",
+    "pdf": "https://arxiv.org/pdf/2612.25136",
+    "project": "https://jerrygcding.github.io/oska/",
+    "code": "https://github.com/JerryGCDing/OSKA",
+    "dataset": "https://huggingface.co/datasets/GCaesar/VerteSkel"
+  },
+  "keywords": [
+    "Pose Estimation",
+    "AI Agents",
+    "VLM"
+  ],
+  "summary": {
+    "problem_setting": "Given a single photo of an animal, OSKA draws a 2D skeleton. It must decide which joints belong to that animal, where they are in the image, and how they connect. It can leave uncertain locations blank.",
+    "motivation": "A pose estimator that always looks for the same joints may miss a wing or a fin simply because that part is absent from its checklist.",
+    "key_insight": "Identifying a joint and locating it are separate decisions. A model can infer that a joint exists even when another part of the animal hides it.",
+    "method": "A model that understands images and language first lists body parts and connects them. It then inspects small regions of the photo, using joints it has already located to narrow the search for their neighbors.",
+    "results": "On VerteSkel, a benchmark spanning 100 vertebrate species, OSKA located 58.7% of reference joints without a predefined list. Asking the same model to predict the skeleton directly located 47.2%. OSKA located 44.5% of hidden joints. [Table 1][tab1]"
+  },
+  "references": {
+    "tab1": "https://arxiv.org/html/2612.25136v1#S5.T1"
+  }
+}

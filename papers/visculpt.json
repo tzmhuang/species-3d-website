@@ -1,0 +1,37 @@
+{
+  "title": "ViSculpt: Visual-Centric Agentic Geometry Editing",
+  "authors": [
+    "Bo Pang",
+    "Jiaqi Pan",
+    "Xiaocheng Zhang",
+    "Jiacheng Xu",
+    "Guoping Wang",
+    "Peng-Shuai Wang"
+  ],
+  "year": 2026,
+  "venue": "arXiv",
+  "arxiv_id": "2608.24169",
+  "doi": "10.48550/arXiv.2608.24169",
+  "links": {
+    "paper": "https://arxiv.org/abs/2608.24169",
+    "pdf": "https://arxiv.org/pdf/2608.24169",
+    "project": "",
+    "code": "https://github.com/sig-pku/ViSculpt",
+    "dataset": ""
+  },
+  "keywords": [
+    "Geometry Editing",
+    "AI Agents",
+    "VLM"
+  ],
+  "summary": {
+    "problem_setting": "ViSculpt takes an existing 3D surface model and a written instruction, such as bending a rabbit’s ears. It edits the requested region in Blender, a 3D modeling application, while trying to preserve the rest of the model.",
+    "motivation": "Changing one feature usually requires an artist to find the right viewpoint, select the correct surface, and apply a tool without disturbing nearby parts.",
+    "key_insight": "An agent can use the same view an artist sees to decide where to edit and to check what changed after each operation.",
+    "method": "Several agents divide up the work. They plan the edit, choose a camera angle, isolate the target region, and operate Blender with simulated mouse and keyboard input. They inspect the updated view before continuing.",
+    "results": "In a study with 48 participants, the mean rating was 7.53 out of 10 for ViSculpt’s edits and 7.20 for human reference edits. Ratings combined instruction following, visual quality, and geometric plausibility on the selected tasks. [Table 1][tab1]"
+  },
+  "references": {
+    "tab1": "https://arxiv.org/html/2608.24169v1#S4.T1"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": "",
+  "authors": [],
+  "year": null,
+  "venue": "",
+  "arxiv_id": "",
+  "doi": "",
+  "links": {
+    "paper": "",
+    "pdf": "",
+    "project": "",
+    "code": "",
+    "dataset": ""
+  },
+  "keywords": [],
+  "summary": {
+    "problem_setting": "",
+    "motivation": "",
+    "key_insight": "",
+    "method": "",
+    "results": ""
+  },
+  "references": {}
+}

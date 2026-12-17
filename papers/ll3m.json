@@ -1,0 +1,37 @@
+{
+  "title": "LL3M: Large Language 3D Modelers",
+  "authors": [
+    "Sining Lu",
+    "Guan Chen",
+    "Nam Anh Dinh",
+    "Itai Lang",
+    "Ari Holtzman",
+    "Rana Hanocka"
+  ],
+  "year": 2025,
+  "venue": "arXiv",
+  "arxiv_id": "2508.08228",
+  "doi": "10.48550/arXiv.2508.08228",
+  "links": {
+    "paper": "https://arxiv.org/abs/2508.08228",
+    "pdf": "https://arxiv.org/pdf/2508.08228",
+    "project": "https://threedle.github.io/ll3m/",
+    "code": "https://github.com/threedle/ll3m",
+    "dataset": ""
+  },
+  "keywords": [
+    "3D Modeling",
+    "Geometry Editing",
+    "AI Agents"
+  ],
+  "summary": {
+    "problem_setting": "LL3M takes a written description of an object or scene and produces a Python script that builds it in Blender, a 3D modeling application. A user can then request changes to the shape, materials, or layout.",
+    "motivation": "Artists often need to revise a design. If a generated model lacks editable controls, changing a repeated feature such as the spacing of piano keys can require many individual edits.",
+    "key_insight": "Keeping the program that built the model gives artists and language models access to the same design choices. One parameter can control many related parts.",
+    "method": "Language models divide the job into planning, looking up Blender functions, writing and running code, and inspecting rendered views. They revise the script in response to errors or user feedback.",
+    "results": "In a comparison across 17 objects, looking up Blender documentation raised the mean number of distinct complex function calls from 1.20 to 5.86 per object. Mean execution errors fell from 3.29 to 2.43. The study used these counts to assess script complexity and reliability. [Table 1][tab1]"
+  },
+  "references": {
+    "tab1": "https://arxiv.org/html/2508.08228v1#S4.T1"
+  }
+}

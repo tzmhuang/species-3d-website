@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animal Form &amp; Motion — Species 3D Literature Survey</title>
+  <meta name="description" content="An annotated bibliography on 3D animal modeling, anatomy, rigging, and motion generation.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="papers.local.js"></script>
+  <script defer src="survey.js"></script>
+</head>
+<body id="top">
+  <header>
+    <h1>Species 3D Literature Survey — Animal Form &amp; Motion</h1>
+  </header>
+  <main>
+    <div class="tools" hidden>
+      <label for="search">Search</label>
+      <input id="search" type="search" placeholder="Title, author, keyword or ID" autocomplete="off">
+      <nav aria-label="Filter by year">
+        <button aria-pressed="true" data-year="">All years</button>
+      </nav>
+      <div class="actions">
+        <span role="status"></span>
+        <button id="clear" hidden>Clear filters</button>
+        <button id="expand">Expand all</button>
+      </div>
+    </div>
+
+    <section id="tags" aria-label="Filter by keyword" hidden></section>
+    <div class="mobile-sort" hidden>
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="year-descending">Newest first</option>
+        <option value="year-ascending">Oldest first</option>
+        <option value="title-ascending">Title A–Z</option>
+        <option value="title-descending">Title Z–A</option>
+        <option value="authors-ascending">First author A–Z</option>
+        <option value="authors-descending">First author Z–A</option>
+        <option value="venue-ascending">Venue A–Z</option>
+        <option value="venue-descending">Venue Z–A</option>
+      </select>
+      <span aria-hidden="true"></span>
+    </div>
+
+    <table aria-label="Research papers on animal anatomy, 3D modeling, rigging, and animation">
+      <thead>
+        <tr>
+          <th scope="col"><button data-sort="title">Title<span aria-hidden="true"></span></button></th>
+          <th scope="col"><button data-sort="authors">Authors<span aria-hidden="true"></span></button></th>
+          <th scope="col"><button data-sort="venue">Venue<span aria-hidden="true"></span></button></th>
+          <th scope="col"><button data-sort="year">Year<span aria-hidden="true"></span></button></th>
+          <th scope="col" class="keyword-heading">Keywords</th>
+          <th scope="col">Links</th>
+          <th scope="col" aria-label="Details"></th>
+        </tr>
+      </thead>
+    </table>
+    <p id="empty" hidden>No papers match these filters.</p>
+    <p id="message" role="alert" hidden></p>
+    <noscript>Enable JavaScript to load the paper collection.</noscript>
+  </main>
+
+  <template id="paper">
+    <tbody>
+      <tr class="citation">
+        <th scope="row" class="title"></th>
+        <td class="authors"></td>
+        <td class="venue"></td>
+        <td class="year"></td>
+        <td class="keyword-cell"><div class="keywords"></div></td>
+        <td class="links"></td>
+        <td class="toggle"><button aria-expanded="false">Details</button></td>
+      </tr>
+      <tr class="details" hidden>
+        <td colspan="7">
+          <div class="notes">
+            <p class="full"></p>
+            <p class="resources links"></p>
+            <dl></dl>
+            <h3>Abstract</h3>
+            <p class="abstract" aria-live="polite"></p>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </template>
+  <footer>
+    <span>arXiv entries are preprints. Summaries use results reported by the authors.</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>

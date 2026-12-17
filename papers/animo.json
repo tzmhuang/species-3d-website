@@ -1,0 +1,33 @@
+{
+  "title": "AniMo: Species-Aware Model for Text-Driven Animal Motion Generation",
+  "authors": [
+    "Xuan Wang",
+    "Kai Ruan",
+    "Xing Zhang",
+    "Gaoang Wang"
+  ],
+  "year": 2025,
+  "venue": "CVPR",
+  "arxiv_id": "",
+  "doi": "10.1109/CVPR52734.2025.00186",
+  "links": {
+    "paper": "https://openaccess.thecvf.com/content/CVPR2025/html/Wang_AniMo_Species-Aware_Model_for_Text-Driven_Animal_Motion_Generation_CVPR_2025_paper.html",
+    "pdf": "https://openaccess.thecvf.com/content/CVPR2025/papers/Wang_AniMo_Species-Aware_Model_for_Text-Driven_Animal_Motion_Generation_CVPR_2025_paper.pdf",
+    "project": "",
+    "code": "https://github.com/WandererXX/AniMo",
+    "dataset": "https://github.com/WandererXX/AniMo/tree/main/data_generation"
+  },
+  "keywords": [
+    "Motion Generation"
+  ],
+  "summary": {
+    "problem_setting": "AniMo takes a written description of an animal performing an action and generates a sequence of 3D joint poses for that animal. The goal is to match both the action and the way that species moves.",
+    "motivation": "The same verb can imply very different movements. Running involves a different pattern of limb motion for a kangaroo than for a horse.",
+    "key_insight": "The system learns how species differ when it represents movement, before it learns which movements correspond to words.",
+    "method": "The authors pair 78,149 motion sequences with descriptions across 114 species in the AniMo4D dataset. An encoder follows joints over time and adjusts its representation for the species. A second model uses the text to fill in missing motion codes, which a decoder turns into poses.",
+    "results": "On AniMo4D, the correct text–motion match ranked first in 77.4% of retrieval tests for AniMo and 70.8% for MoMask, a competing method. Retrieval scores were lower on AnimalML3D, a separate dataset. [Table 2][tab2]"
+  },
+  "references": {
+    "tab2": "https://openaccess.thecvf.com/content/CVPR2025/papers/Wang_AniMo_Species-Aware_Model_for_Text-Driven_Animal_Motion_Generation_CVPR_2025_paper.pdf#page=7"
+  }
+}

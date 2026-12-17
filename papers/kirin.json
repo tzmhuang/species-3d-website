@@ -1,0 +1,39 @@
+{
+  "title": "Kirin: Animal Motion Generation from In-the-Wild Video",
+  "authors": [
+    "Brian Nlong Zhao",
+    "Zhuoyang Pan",
+    "James M. Rehg",
+    "Jiajun Wu",
+    "Shangzhe Wu"
+  ],
+  "year": 2026,
+  "venue": "ECCV",
+  "arxiv_id": "2609.01823",
+  "doi": "10.1007/978-3-032-37261-1_1",
+  "links": {
+    "paper": "https://arxiv.org/abs/2609.01823",
+    "pdf": "https://arxiv.org/pdf/2609.01823",
+    "project": "https://kirin-ani.github.io/",
+    "code": "https://github.com/briannlongzhao/kirin",
+    "dataset": "https://download.cs.stanford.edu/viscam/AiM/AiM_full/index.html"
+  },
+  "keywords": [
+    "3D Reconstruction",
+    "Rigging",
+    "Motion Generation",
+    "Motion Reconstruction",
+    "VLM",
+    "Diffusion"
+  ],
+  "summary": {
+    "problem_setting": "Kirin takes a picture of a four-legged animal and a written action, then generates a sequence of 3D body poses. The system can apply that motion to a 3D animal model to produce an animation.",
+    "motivation": "Collecting studio motion capture for many species is impractical. Ordinary animal videos are more plentiful, but they lack 3D joint positions.",
+    "key_insight": "A caption indicates what the animal should do. An image gives the model additional information about the animal’s proportions and starting pose.",
+    "method": "The authors estimate 3D motion from videos and pair the sequences with captions to build a dataset called AiM3D. A model learns to turn noise into a sequence of poses guided by text and an image. The system then assigns the moving joints to the surface of a new animal model.",
+    "results": "On 230 held-out AiM3D motions, adding the image reduced the Fréchet distance between generated and reference motion features from 11.889 to 6.248. A lower distance means the two sets of motions were more similar on this measure. [Table 1][tab1]"
+  },
+  "references": {
+    "tab1": "https://arxiv.org/html/2609.01823v1#S4.T1"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "research_tasks": [
+    "3D Modeling",
+    "3D Reconstruction",
+    "Geometry Editing",
+    "Pose Estimation",
+    "Rigging",
+    "Motion Generation",
+    "Motion Reconstruction"
+  ],
+  "technical_approaches": [
+    "AI Agents",
+    "VLM",
+    "Diffusion"
+  ]
+}
