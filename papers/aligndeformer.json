@@ -1,0 +1,45 @@
+{
+  "title": "AlignDeformer: Learning Aligned Deformation Spaces for 3D Shapes",
+  "authors": [
+    "Dale Decatur",
+    "Honglin Chen",
+    "Karran Pandey",
+    "Anna Frühstück",
+    "Rana Hanocka",
+    "Niloy J. Mitra",
+    "Paul Guerrero"
+  ],
+  "year": 2026,
+  "venue": "arXiv",
+  "arxiv_id": "2612.26059",
+  "doi": "10.48550/arXiv.2612.26059",
+  "links": {
+    "paper": "https://arxiv.org/abs/2612.26059",
+    "pdf": "https://arxiv.org/pdf/2612.26059",
+    "project": "https://threedle.github.io/aligndeformer/",
+    "code": "https://github.com/threedle/aligndeformer",
+    "dataset": ""
+  },
+  "keywords": [
+    "Geometry Editing",
+    "Motion Generation"
+  ],
+  "summary": {
+    "problem_setting": "Given a source 3D mesh before and after a deformation and a target mesh, AlignDeformer produces a deformed target with an analogous change, such as lowering its head or opening a hinged part. Repeating this transfer across frames produces an animation. Users can also explore pose variations by moving through a learned space of deformation codes, which are compact numerical descriptions of changes to a shape. [Section 3.5][transfer] [Section 7][applications]",
+    "motivation": "Reusing an edit or motion usually requires matching vertices, joints, or control structures between assets. Such matches become ambiguous across different kinds of shapes. Existing learned shape spaces can describe plausible poses, but the same numerical change need not produce the same kind of edit on another asset. [Section 1][intro]",
+    "key_insight": "Represent the change relative to the input shape, with zero meaning no change, and let the decoder also see the target shape. The deformation code then has less need to store the source asset's geometry. Similar changes acquire similar coordinates across shapes even though training uses pairs of poses of the same asset, without matching different assets or supplying semantic labels. [Section 3][method]",
+    "method": "The encoder combines pretrained TripoSG geometry features and MeshFM part features from the original and deformed shapes. It subtracts the encoding of the unchanged shape to form a relative deformation code. A decoder uses this code and the target's features to predict a field of surface motion. For organic meshes, it predicts local surface transformations and solves for consistent vertex positions; articulated objects use displacement predictions followed by rigid fitting within supplied part segments. Separate models train on ViPS character animations and PartNetMobility object animations, using reconstruction and regularization losses. Codes can be transferred, scaled, or added; drag editing optimizes a code to satisfy moved surface handles. [Section 3][method] [Section 4][experiments] [Section 11][data] [Section 7][applications]",
+    "results": "In the human study sampled from 80 transfer cases across ViPS, PartNetMobility, Objaverse, and cross-category transfers, overall Luce Spectral Ranking scores, which summarize paired preferences and are higher for preferred methods, were 0.810 for transfer quality and 0.715 for plausibility, versus NeuROK's 0.120 and 0.190. These are ranking scores rather than raw vote percentages. [Table 2][tab2] On 300 same-category and 1,800 cross-category quadruped transfers generated with the SMAL parametric animal model, overall L1 Chamfer distance, a surface discrepancy measure, was 1.19 versus NeuROK's 3.09, with distances multiplied by 100 and lower being better. [Table 7][tab7] Reconstructing 60 deformations, 20 per dataset, gave overall L1 Chamfer distance times 100 of 3.44 versus ViPS's 3.71 and NeuROK's 3.86; the specialist baselines still had lower error on individual datasets. [Table 4][tab4]"
+  },
+  "references": {
+    "intro": "https://arxiv.org/html/2612.26059v1#S1",
+    "method": "https://arxiv.org/html/2612.26059v1#S3",
+    "transfer": "https://arxiv.org/html/2612.26059v1#S3.SS5",
+    "experiments": "https://arxiv.org/html/2612.26059v1#S4",
+    "applications": "https://arxiv.org/html/2612.26059v1#S7",
+    "data": "https://arxiv.org/html/2612.26059v1#S11",
+    "tab2": "https://arxiv.org/html/2612.26059v1#S4.T2",
+    "tab4": "https://arxiv.org/html/2612.26059v1#S4.T4",
+    "tab7": "https://arxiv.org/html/2612.26059v1#S8.T7"
+  }
+}
