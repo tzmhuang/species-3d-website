@@ -56,8 +56,8 @@ Edit only the **Decision** column. See the [review instructions](../README.md) f
 
 | # | Paper | Venue | Year | Keywords | Relevance | Decision |
 |---|---|---|---|---|---|---|
-| 1 | [AnimalLift: Reconstructing Animatable 3D Animals from a Single Image by Learning Canonical Shape, Texture, and Fur Maps](https://arxiv.org/abs/2609.09513) | arXiv | 2026 | 3D Reconstruction | Relevant | Pending |
-| 2 | [Learning the 3D Fauna of the Web](https://arxiv.org/abs/2401.02400) | arXiv | 2024 | 3D Reconstruction, Rigging | Relevant | Pending |
+| 1 | [AnimalLift: Reconstructing Animatable 3D Animals from a Single Image by Learning Canonical Shape, Texture, and Fur Maps](https://arxiv.org/abs/2609.09513) | arXiv | 2026 | 3D Reconstruction | Relevant | Added |
+| 2 | [Learning the 3D Fauna of the Web](https://arxiv.org/abs/2401.02400) | arXiv | 2024 | 3D Reconstruction, Rigging | Relevant | Added |
 | 3 | [AniMer: Animal Pose and Shape Estimation Using Family Aware Transformer](https://arxiv.org/abs/2412.00837) | arXiv | 2024 | 3D Reconstruction, Pose Estimation, Diffusion | Relevant | Pending |
 | 4 | [PRIMA: Boosting Animal Mesh Recovery with Taxonomic Priors and Adaptation-Driven Data Bootstrapping](https://arxiv.org/abs/2606.02366) | arXiv | 2026 | 3D Reconstruction, Pose Estimation | Relevant | Pending |
 | 5 | [CORGI: Consistency-Aware 3D Dog Reconstruction from a Single Image in the Wild](https://arxiv.org/abs/2607.00321) | arXiv | 2026 | 3D Reconstruction | Relevant | Pending |
@@ -87,9 +87,9 @@ Edit only the **Decision** column. See the [review instructions](../README.md) f
 | 29 | [Behave Your Motion: Habit-preserved Cross-category Animal Motion Transfer](https://arxiv.org/abs/2507.07394) | arXiv | 2025 | Motion Generation | Relevant | Pending |
 | 30 | [Two2Four: Generative Quadruped Puppeteering from Human Motion](https://arxiv.org/abs/2607.26108) · [DOI](https://doi.org/10.1111/cgf.70565) | Computer Graphics Forum | 2026 | Motion Generation, Diffusion | Relevant | Pending |
 | 31 | [Learning to Generate Text-guided 3D Canine-Object Interactions via Video Diffusion Priors](https://doi.org/10.1145/3829340.3842360) · [S2](https://www.semanticscholar.org/paper/dab8284075cb1eb8c803e315149cadbda9460e5e) | SIGGRAPH Asia | 2026 | Motion Generation, Diffusion | Relevant | Pending |
-| 32 | [RigAnything: Template-Free Autoregressive Rigging for Diverse 3D Assets](https://arxiv.org/abs/2502.09615) | ACM TOG | 2025 | Rigging, Diffusion | Relevant | Pending |
+| 32 | [RigAnything: Template-Free Autoregressive Rigging for Diverse 3D Assets](https://arxiv.org/abs/2502.09615) | ACM TOG | 2025 | Rigging, Diffusion | Relevant | Added |
 | 33 | [One Model to Rig Them All: Diverse Skeleton Rigging with UniRig](https://arxiv.org/abs/2504.12451) | arXiv | 2025 | Rigging | Relevant | Pending |
-| 34 | [Anymate: A Dataset and Baselines for Learning 3D Object Rigging](https://arxiv.org/abs/2505.06227) | SIGGRAPH | 2025 | Rigging | Relevant | Pending |
+| 34 | [Anymate: A Dataset and Baselines for Learning 3D Object Rigging](https://arxiv.org/abs/2505.06227) | SIGGRAPH | 2025 | Rigging | Relevant | Added |
 | 35 | [ARMO: Autoregressive Rigging for Multi-Category Objects](https://arxiv.org/abs/2503.20663) | arXiv | 2025 | Rigging, Diffusion | Relevant | Pending |
 | 36 | [Auto-Connect: Connectivity-Preserving RigFormer with Direct Preference Optimization](https://arxiv.org/abs/2506.11430) | arXiv | 2025 | Rigging | Relevant | Pending |
 | 37 | [Puppeteer: Rig and Animate Your 3D Models](https://arxiv.org/abs/2508.10898) | arXiv | 2025 | Rigging, Motion Generation | Relevant | Pending |

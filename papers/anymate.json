@@ -1,0 +1,36 @@
+{
+  "title": "Anymate: A Dataset and Baselines for Learning 3D Object Rigging",
+  "authors": [
+    "Yufan Deng",
+    "Yuhao Zhang",
+    "Chen Geng",
+    "Shangzhe Wu",
+    "Jiajun Wu"
+  ],
+  "year": 2025,
+  "venue": "SIGGRAPH",
+  "arxiv_id": "2505.06227",
+  "doi": "10.1145/3721238.3730743",
+  "links": {
+    "paper": "https://arxiv.org/abs/2505.06227",
+    "pdf": "https://arxiv.org/pdf/2505.06227",
+    "project": "https://anymate3d.github.io/",
+    "code": "https://github.com/yfde/Anymate",
+    "dataset": "https://huggingface.co/datasets/yfdeng/Anymate"
+  },
+  "keywords": [
+    "Rigging"
+  ],
+  "summary": {
+    "problem_setting": "Given a static 3D mesh, Anymate’s models locate joints and connect them into bones. They also predict skinning weights, which determine how much each bone moves each point on the surface. The dataset supplies artists’ rigs for training and testing these steps.",
+    "motivation": "Building a rig by hand takes time and expertise. Earlier training collections covered mostly people and animals, leaving few examples of how artists rig objects such as furniture and machines.",
+    "key_insight": "Animated models already contain artists’ decisions about what bends and where. Saving those decisions in a common format makes it possible to test joint placement, bone connections, and surface movement separately.",
+    "method": "The authors filtered rigged models from Objaverse-XL and added poses from their animations to create 230,716 examples. [Section 3.2][sec32] The baseline models sample points on each mesh and use the resulting description of its shape to predict joint locations, bone connections, and skinning weights in sequence. [Figure 3][fig3]",
+    "results": "On the Anymate test set, 61.6% of the joint connections predicted by Bert-2Branch matched the artist’s rig after training on 14,000 examples. Training on 225,000 examples raised that share to 84.6%. RigNet reached 47.9% with the larger training set. [Table 3][tab3]"
+  },
+  "references": {
+    "sec32": "https://arxiv.org/html/2505.06227v2#S3.SS2",
+    "fig3": "https://arxiv.org/html/2505.06227v2#S3.F3",
+    "tab3": "https://arxiv.org/html/2505.06227v2#S4.T3"
+  }
+}

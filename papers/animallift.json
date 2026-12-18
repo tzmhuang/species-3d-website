@@ -1,0 +1,39 @@
+{
+  "title": "AnimalLift: Reconstructing Animatable 3D Animals from a Single Image by Learning Canonical Shape, Texture, and Fur Maps",
+  "authors": [
+    "Chunyi Sun",
+    "Ruyi Zha",
+    "Weijian Deng",
+    "Junlin Han",
+    "Dylan Campbell",
+    "Stephen Gould"
+  ],
+  "year": 2026,
+  "venue": "SIGGRAPH Asia",
+  "arxiv_id": "2609.09513",
+  "doi": "10.1145/3829340.3842155",
+  "links": {
+    "paper": "https://arxiv.org/abs/2609.09513",
+    "pdf": "https://arxiv.org/pdf/2609.09513",
+    "project": "",
+    "code": "https://github.com/Chuny1/AnimalLift",
+    "dataset": "https://huggingface.co/datasets/Chunyi99/AnimalLift"
+  },
+  "keywords": [
+    "3D Reconstruction"
+  ],
+  "summary": {
+    "problem_setting": "AnimalLift takes one photograph of a four-legged animal and reconstructs its 3D body in a neutral pose. It also produces a map of the coat colors and individual fur strands that an animator can groom and simulate.",
+    "motivation": "A thick coat can hide the shape of the body underneath. Painting the coat onto a surface captures its markings, but gives an animator no individual hairs to bend in the wind.",
+    "key_insight": "Unfolding every animal’s surface into the same flat map gives each body part a consistent location. The map records where each strand takes root and how it curves away from the skin, so the roots stay attached as the animal moves. [Figure 2][fig2]",
+    "method": "The authors pair images of posed synthetic animals with their neutral 3D models. From the same image features, three parts of the network reshape a common body template, generate the coat pattern, and predict fur density and strand shapes. [Section 3][sec3] [Section 4][sec4]",
+    "results": "On 640 real photographs, AnimalLift scored 160.92 on Patch-FID, compared with 190.93 for the same model without fur prediction and 200.11 for Hunyuan-3D 2.1. Lower scores mean that small patches of rendered animals more closely resembled patches from real photographs. [Table 1][tab1] [Table 2][tab2]"
+  },
+  "references": {
+    "fig2": "https://arxiv.org/html/2609.09513v1#S2.F2",
+    "sec3": "https://arxiv.org/html/2609.09513v1#S3",
+    "sec4": "https://arxiv.org/html/2609.09513v1#S4",
+    "tab1": "https://arxiv.org/html/2609.09513v1#S5.T1",
+    "tab2": "https://arxiv.org/html/2609.09513v1#S5.T2"
+  }
+}

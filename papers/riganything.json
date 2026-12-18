@@ -1,0 +1,41 @@
+{
+  "title": "RigAnything: Template-Free Autoregressive Rigging for Diverse 3D Assets",
+  "authors": [
+    "Isabella Liu",
+    "Zhan Xu",
+    "Wang Yifan",
+    "Hao Tan",
+    "Zexiang Xu",
+    "Xiaolong Wang",
+    "Hao Su",
+    "Zifan Shi"
+  ],
+  "year": 2025,
+  "venue": "ACM TOG",
+  "arxiv_id": "2502.09615",
+  "doi": "10.1145/3731149",
+  "links": {
+    "paper": "https://arxiv.org/abs/2502.09615",
+    "pdf": "https://arxiv.org/pdf/2502.09615",
+    "project": "https://www.liuisabella.com/RigAnything/",
+    "code": "https://github.com/Isabella98Liu/RigAnything",
+    "dataset": ""
+  },
+  "keywords": [
+    "Rigging",
+    "Diffusion"
+  ],
+  "summary": {
+    "problem_setting": "RigAnything takes a static 3D model in any pose and builds a skeleton for animation. It also predicts skinning weights, which specify how strongly each joint moves each point on the surface.",
+    "motivation": "A fixed skeleton for a human has no joints for wings or a tail. Even for a single animal, artists can choose different numbers of joints and different ways to connect them.",
+    "key_insight": "A branching skeleton can be written as a list, starting at the root and working outward one level at a time. Each new joint needs a position and a link to an earlier joint. This lets the model build different skeletons without a template. [Section 3.2][sec32]",
+    "method": "The model uses points sampled from the surface and the joints placed so far to predict the next joint. A diffusion model gradually removes noise to produce a plausible position. The system then chooses which earlier joint to connect it to. Once the skeleton is complete, it scores each joint’s influence on each surface point. [Figure 3][fig3]",
+    "results": "On models in their rest poses from RigNet and Objaverse, RigAnything recovered 76.6% of the reference bones, compared with 59.1% for RigNet. Of the bones RigAnything predicted, 78.9% matched reference bones, compared with 42.4% for RigNet. [Figure 7][fig7] [Table 3][tab3]"
+  },
+  "references": {
+    "sec32": "https://arxiv.org/html/2502.09615v2#S3.SS2",
+    "fig3": "https://arxiv.org/html/2502.09615v2#S2.F3",
+    "fig7": "https://arxiv.org/html/2502.09615v2#S3.F7",
+    "tab3": "https://arxiv.org/html/2502.09615v2#S4.T3"
+  }
+}

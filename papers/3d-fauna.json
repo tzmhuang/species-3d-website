@@ -1,0 +1,43 @@
+{
+  "title": "Learning the 3D Fauna of the Web",
+  "authors": [
+    "Zizhang Li",
+    "Dor Litvak",
+    "Ruining Li",
+    "Yunzhi Zhang",
+    "Tomas Jakab",
+    "Christian Rupprecht",
+    "Shangzhe Wu",
+    "Andrea Vedaldi",
+    "Jiajun Wu"
+  ],
+  "year": 2024,
+  "venue": "CVPR",
+  "arxiv_id": "2401.02400",
+  "doi": "10.1109/CVPR52733.2024.00931",
+  "links": {
+    "paper": "https://arxiv.org/abs/2401.02400",
+    "pdf": "https://arxiv.org/pdf/2401.02400",
+    "project": "https://kyleleey.github.io/3DFauna/",
+    "code": "https://github.com/3DAnimals/3DAnimals",
+    "dataset": "https://github.com/3DAnimals/3DAnimals/blob/main/data/fauna/download_fauna_dataset.sh"
+  },
+  "keywords": [
+    "3D Reconstruction",
+    "Pose Estimation",
+    "Rigging"
+  ],
+  "summary": {
+    "problem_setting": "Given one photograph of a four-legged animal, 3D-Fauna reconstructs a textured 3D surface with a movable skeleton. It estimates the pose in the photograph without needing the species name.",
+    "motivation": "Some species have too few photographs to train a separate model. Even large collections often show animals facing the camera, leaving little evidence about how long their bodies are.",
+    "key_insight": "A horse and a zebra can share much of their body shape. The model learns a small collection of basic shapes and uses visual similarities to decide how to blend them for each animal. [Figure 3][fig3]",
+    "method": "The authors collected 78,168 images spanning 128 species. [Section 4][sec4] The model adjusts the blended shape to the individual, fits a spine and legs, and rotates the bones to match the photo. During training, it also checks whether silhouettes from random viewpoints resemble real animal outlines. [Section 3][sec3]",
+    "results": "The authors used the reconstructed surfaces to transfer body landmarks between 20,000 pairs of horse photos from PASCAL VOC. With an error tolerance of 10% of the image size, 3D-Fauna placed 53.9% of landmarks correctly, compared with 42.9% for MagicPony. [Table 1][tab1]"
+  },
+  "references": {
+    "fig3": "https://arxiv.org/html/2401.02400v2#S3.F3",
+    "sec4": "https://arxiv.org/html/2401.02400v2#S4",
+    "sec3": "https://arxiv.org/html/2401.02400v2#S3",
+    "tab1": "https://arxiv.org/html/2401.02400v2#S5.T1"
+  }
+}
