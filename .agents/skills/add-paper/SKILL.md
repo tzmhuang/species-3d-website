@@ -17,6 +17,8 @@ Work from the website root containing `paper.template.json`, `paper.schema.json`
 
 Use `papers/<short-lowercase-slug>.json`. Follow the template exactly. Use the confirmed publication venue and year, or arXiv and the initial posting year for a preprint. Keep bare IDs. Prefer the formal publication DOI and retain the arXiv ID when both exist. Leave unavailable identifiers and resource URLs as empty strings. Check that project, code and dataset URLs belong to this paper.
 
+For new records, set `date_added` to the local date (`date +%F`, YYYY-MM-DD) when adding the paper to `papers/`. Keep the original date on updates. Publication and candidate screening dates are separate.
+
 Choose only exact labels from `keywords.json`. Store the labels together in the paper’s flat `keywords` array. Select tasks and approaches central to the work or its dataset. A paper need not cover every category. Suggest missing labels separately for review without changing the vocabulary.
 
 Write in English for readers new to the task. Start with the inputs, what the system must do, and its output. Explain the motivation, the central idea, and how the method works. Report results with evaluation conditions, baseline, metric and direction where available. Define unfamiliar terms. Keep the five template fields. Omit copied abstracts, personal judgments and limitations sections.

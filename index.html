@@ -31,8 +31,10 @@
     <div class="mobile-sort" hidden>
       <label for="sort">Sort by</label>
       <select id="sort">
-        <option value="year-descending">Newest first</option>
-        <option value="year-ascending">Oldest first</option>
+        <option value="year-descending">Year · newest</option>
+        <option value="year-ascending">Year · oldest</option>
+        <option value="date_added-descending">Date Added · newest</option>
+        <option value="date_added-ascending">Date Added · oldest</option>
         <option value="title-ascending">Title A–Z</option>
         <option value="title-descending">Title Z–A</option>
         <option value="authors-ascending">First author A–Z</option>
@@ -50,6 +52,7 @@
           <th scope="col"><button data-sort="authors">Authors<span aria-hidden="true"></span></button></th>
           <th scope="col"><button data-sort="venue">Venue<span aria-hidden="true"></span></button></th>
           <th scope="col"><button data-sort="year">Year<span aria-hidden="true"></span></button></th>
+          <th scope="col"><button data-sort="date_added">Date Added<span aria-hidden="true"></span></button></th>
           <th scope="col" class="keyword-heading">Keywords</th>
           <th scope="col">Links</th>
           <th scope="col" aria-label="Details"></th>
@@ -68,12 +71,13 @@
         <td class="authors"></td>
         <td class="venue"></td>
         <td class="year"></td>
+        <td class="date-added"><time></time></td>
         <td class="keyword-cell"><div class="keywords"></div></td>
         <td class="links"></td>
         <td class="toggle"><button aria-expanded="false">Details</button></td>
       </tr>
       <tr class="details" hidden>
-        <td colspan="7">
+        <td colspan="8">
           <div class="notes">
             <p class="full"></p>
             <p class="resources links"></p>

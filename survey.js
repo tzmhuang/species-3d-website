@@ -128,7 +128,12 @@ function renderPaper([id, paper]) {
     updateExpand();
   });
   const text = normalize([row.textContent, paper.arxiv_id, paper.doi].join(" "));
-  const keys = { title: paper.title, authors: author, venue: paper.venue, year: paper.year };
+  // Keep year searches focused on publication year.
+  row.querySelector(".date-added time").textContent = paper.date_added;
+  const keys = {
+    title: paper.title, authors: author, venue: paper.venue,
+    year: paper.year, date_added: paper.date_added
+  };
   return { row, details, setOpen, text, keys, keywords: paper.keywords, arxiv: paper.arxiv_id };
 }
 
@@ -189,10 +194,11 @@ function renderTags(groups) {
 
 // Moving each tbody keeps the citation and its expanded details together.
 const collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
+const isDateColumn = column => column === "year" || column === "date_added";
 function sortPapers() {
   const [column, direction] = sort.value.split("-");
   const ascending = direction === "ascending";
-  const label = column === "year" ? (ascending ? "oldest" : "newest") : (ascending ? "A–Z" : "Z–A");
+  const label = isDateColumn(column) ? (ascending ? "oldest" : "newest") : (ascending ? "A–Z" : "Z–A");
   for (const button of table.tHead.querySelectorAll("button")) {
     const active = button.dataset.sort === column;
     if (active) button.parentElement.setAttribute("aria-sort", direction);
@@ -212,7 +218,7 @@ table.tHead.addEventListener("click", event => {
   const column = event.target.closest("[data-sort]")?.dataset.sort;
   if (!column) return;
   const [current, direction] = sort.value.split("-");
-  const descending = column === current ? direction === "ascending" : column === "year";
+  const descending = column === current ? direction === "ascending" : isDateColumn(column);
   sort.value = column + (descending ? "-descending" : "-ascending");
   sortPapers();
 });

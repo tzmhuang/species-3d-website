@@ -78,7 +78,7 @@ def load_papers(directory=ROOT / "papers", *, groups=None):
     vocabulary = {label for labels in groups.values() for label in labels}
     schema = json.loads((ROOT / "paper.schema.json").read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
-    validator = Draft202012Validator(schema)
+    validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
     records, seen = {}, {}
     for path in sorted(directory.glob("*.json")):
         try:

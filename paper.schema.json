@@ -4,7 +4,7 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "title", "authors", "year", "venue", "arxiv_id", "doi",
+    "title", "authors", "year", "date_added", "venue", "arxiv_id", "doi",
     "links", "keywords", "summary", "references"
   ],
   "properties": {
@@ -14,6 +14,7 @@
       "items": { "$ref": "#/$defs/text" }
     },
     "year": { "type": "integer", "minimum": 1000, "maximum": 9999 },
+    "date_added": { "type": "string", "format": "date" },
     "venue": { "$ref": "#/$defs/text" },
     "arxiv_id": {
       "type": "string",

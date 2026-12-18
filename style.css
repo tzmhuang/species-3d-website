@@ -102,7 +102,8 @@ thead button span { font-weight: 400; font-size: .8125rem }
 .citation .title { font-weight: 400; overflow-wrap: anywhere }
 .title span { font-weight: 600 }
 .citation td { width: 1%; white-space: nowrap }
-.keyword-heading, .citation .keyword-cell { width: 30%; white-space: normal }
+.date-added { font-variant-numeric: tabular-nums }
+.keyword-heading, .citation .keyword-cell { width: 24%; white-space: normal }
 .citation .toggle { text-align: right; min-width: 5.5rem }
 .links a + a { margin-left: .6rem }
 
@@ -128,7 +129,7 @@ footer { padding: 1rem var(--gutter); justify-content: space-between; font-size:
   nav, .actions { gap: .75rem }
   input { flex-basis: 19rem }
 }
-@media (max-width: 54rem) {
+@media (max-width: 60rem) {
   header { padding-block: .8rem }
   .tools { gap: .45rem }
   .tools label, .actions [role=status] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
@@ -166,6 +167,7 @@ footer { padding: 1rem var(--gutter); justify-content: space-between; font-size:
   }
   .citation th, .citation td { border: none; padding: 0; width: auto }
   .citation .title { flex-basis: 100%; order: -2 }
+  .date-added::before { content: "Added " }
   .citation .keyword-cell { flex-basis: 100%; order: -1 }
   .keyword-cell:has(.keywords:empty) { display: none }
   .keywords button { padding: .2rem .35rem }
@@ -176,6 +178,11 @@ footer { padding: 1rem var(--gutter); justify-content: space-between; font-size:
   .notes { padding: .75rem }
   dl { display: block }
   dt { margin-top: .75rem }
+}
+@media (max-width: 34rem) {
+  /* Keep the date and paper links together on the last line. */
+  .citation::after { content: ""; flex-basis: 100% }
+  .citation .date-added, .citation .links, .citation .toggle { order: 1 }
 }
 @media (max-width: 25rem) {
   :root { --gutter: .7rem }
