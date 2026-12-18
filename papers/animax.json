@@ -1,0 +1,43 @@
+{
+  "title": "AnimaX: Animating the Inanimate in 3D with Joint Video-Pose Diffusion Models",
+  "authors": [
+    "Zehuan Huang",
+    "Haoran Feng",
+    "Yang-Tian Sun",
+    "Yuan-Chen Guo",
+    "Yan-Pei Cao",
+    "Lu Sheng"
+  ],
+  "year": 2025,
+  "date_added": "2026-12-18",
+  "venue": "SIGGRAPH Asia",
+  "arxiv_id": "2506.19851",
+  "doi": "10.1145/3757377.3763885",
+  "links": {
+    "paper": "https://arxiv.org/abs/2506.19851",
+    "pdf": "https://arxiv.org/pdf/2506.19851",
+    "project": "https://anima-x.github.io/",
+    "code": "",
+    "dataset": ""
+  },
+  "keywords": [
+    "Motion Generation",
+    "Motion Reconstruction",
+    "Diffusion"
+  ],
+  "summary": {
+    "problem_setting": "AnimaX takes a 3D model that already has a movable skeleton and a written description of an action. It generates a sequence of joint rotations that animates the original model.",
+    "motivation": "A bird, a wolf, and a hinged cabinet have different numbers and arrangements of joints. A motion generator trained around a fixed human skeleton has no way to control a wing, a tail, or a cabinet door.",
+    "key_insight": "A video model can draw a moving animal and a matching diagram of its skeleton together. Giving corresponding locations in both images the same position and time coordinates helps the model keep each joint aligned with the body part it controls. [Section 3.2][sec32]",
+    "method": "AnimaX renders the model from four viewpoints and marks each joint with a distinct color. Guided by the text, a diffusion model gradually removes noise to produce videos and matching skeleton diagrams for all four views. AnimaX combines the views to locate each joint in 3D, then calculates the rotations that move the bones into place. [Figure 4][fig4] [Section 3.3][sec33]",
+    "results": "Across 35 test cases, videos rendered from AnimaX animations scored highest for visual quality on the VBench benchmark, with 0.517 for AnimaX, 0.481 for Animate3D, and 0.439 for MotionDreamer. [Section 4][sec4] [Table 2][tab2] In a study with 30 participants, AnimaX received 82.9% of the votes for the motion that best matched the text. [Table 3][tab3]"
+  },
+  "references": {
+    "sec32": "https://arxiv.org/html/2506.19851v1#S3.SS2",
+    "fig4": "https://arxiv.org/html/2506.19851v1#S3.F4",
+    "sec33": "https://arxiv.org/html/2506.19851v1#S3.SS3",
+    "sec4": "https://arxiv.org/html/2506.19851v1#S4",
+    "tab2": "https://arxiv.org/html/2506.19851v1#S4.T2",
+    "tab3": "https://arxiv.org/html/2506.19851v1#S4.T3"
+  }
+}
